@@ -4,109 +4,356 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXTOOLS - Free online calculators, converters, text tools and generators.">
 <title>NEXTOOLS - Free Online Tools</title>
 <style>
+:root{--bg:#0b1120;--panel:#121e31;--card:#17263d;--accent:#20d6b5;--muted:#9aa9bd;--border:#263750}
 *{box-sizing:border-box}
-body{margin:0;background:#0b1120;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:30px;background:#111c32}
-h1{color:#20d6b5;font-size:36px;margin:0}
-header p{color:#aaa}
-main{max-width:850px;margin:25px auto;padding:15px}
-.tool{background:#17243b;padding:22px;margin:18px 0;border-radius:14px}
-h2{color:#20d6b5}
-input,textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font-size:16px}
-button{padding:12px 17px;margin:5px 3px;border:0;border-radius:8px;background:#20d6b5;color:#07111d;font-weight:bold;cursor:pointer}
-.result{color:#20d6b5;font-size:18px;margin-top:12px}
-footer{text-align:center;padding:25px;color:#888}
+body{margin:0;background:var(--bg);color:#f5f8fc;font-family:Arial,sans-serif}
+header{background:#101b2d;border-bottom:1px solid var(--border);padding:18px 5%}
+.nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:800;color:var(--accent);letter-spacing:1px}
+.nav small{color:var(--muted)}
+.hero{text-align:center;padding:55px 15px 30px}
+.hero h1{font-size:clamp(30px,5vw,46px);margin:0 0 12px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);line-height:1.6}
+.search{max-width:600px;margin:25px auto 0;display:flex;background:white;border-radius:12px;padding:5px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;color:#111;font-size:16px}
+.search button{background:var(--accent);border:0;border-radius:9px;padding:0 18px;font-weight:bold;cursor:pointer}
+.wrap{max-width:1150px;margin:auto;padding:10px 18px 50px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:12px 0 22px}
+.categories button{white-space:nowrap;background:var(--panel);color:#dce6f2;border:1px solid var(--border);padding:10px 15px;border-radius:25px;cursor:pointer}
+.categories button.active,.categories button:hover{background:var(--accent);color:#07111d;border-color:var(--accent)}
+.section{margin:25px 0}
+.section h2{font-size:21px;margin-bottom:15px}
+.section h2 span{color:var(--accent);margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card h3{font-size:16px;margin:0 0 7px}
+.card p{font-size:13px;color:var(--muted);margin:0 0 15px;line-height:1.5}
+.card .symbol{font-size:25px;margin-bottom:12px}
+.toolbox{border-top:1px solid var(--border);padding-top:13px}
+input,textarea,select{width:100%;padding:11px;margin:5px 0;background:#0c1728;color:white;border:1px solid var(--border);border-radius:8px;font-size:15px;min-width:0}
+input[type=color]{height:45px;padding:4px;cursor:pointer}
+input[type=checkbox]{width:auto}
+button.action{background:var(--accent);color:#06131b;border:0;border-radius:8px;padding:11px 14px;font-weight:bold;cursor:pointer;margin:5px 4px 2px 0}
+button.secondary{background:#263750;color:white}
+.result{color:var(--accent);font-size:14px;margin-top:10px;overflow-wrap:anywhere;line-height:1.5}
+.result img{display:block;max-width:200px;background:white;padding:8px;border-radius:8px;margin-top:10px}
+textarea{resize:vertical}
+.empty{text-align:center;color:var(--muted);padding:35px;display:none}
+footer{text-align:center;padding:28px 15px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding-top:38px}.card{padding:17px}.wrap{padding-left:13px;padding-right:13px}.nav small{font-size:11px}}
 </style>
 </head>
 <body>
+
 <header>
-<h1>NEXTOOLS</h1>
-<p>Free Online Tools for Everyone</p>
+ <div class="nav">
+  <div class="logo">⚡ NEXTOOLS</div>
+  <small>FREE ONLINE TOOLS</small>
+ </div>
 </header>
 
-<main>
-
-<div class="tool">
-<h2>🧮 Calculator</h2>
-<input id="a" type="number" placeholder="First number">
-<input id="b" type="number" placeholder="Second number">
-<button onclick="calc('+')">+</button>
-<button onclick="calc('-')">−</button>
-<button onclick="calc('*')">×</button>
-<button onclick="calc('/')">÷</button>
-<div class="result" id="calcResult"></div>
+<div class="hero">
+ <h1>All your tools.<br><span>One simple place.</span></h1>
+ <p>Useful online tools for everyday work.<br>Fast, simple and free.</p>
+ <div class="search">
+  <input id="search" type="search" placeholder="Search tools..." oninput="filterTools()">
+  <button onclick="filterTools()">Search</button>
+ </div>
 </div>
 
-<div class="tool">
-<h2>🎂 Age Calculator</h2>
-<label>Date of birth</label>
-<input type="date" id="dob">
-<button onclick="ageCalc()">Calculate Age</button>
-<div class="result" id="ageResult"></div>
-</div>
+<main class="wrap">
+ <nav class="categories">
+  <button class="active" onclick="setCategory('all',this)">All Tools</button>
+  <button onclick="setCategory('everyday',this)">Everyday</button>
+  <button onclick="setCategory('text',this)">Text Tools</button>
+  <button onclick="setCategory('math',this)">Math & Finance</button>
+  <button onclick="setCategory('generators',this)">Generators</button>
+ </nav>
 
-<div class="tool">
-<h2>⚖️ BMI Calculator</h2>
-<input type="number" id="weight" placeholder="Weight in kg">
-<input type="number" id="height" placeholder="Height in cm">
-<button onclick="bmiCalc()">Calculate BMI</button>
-<div class="result" id="bmiResult"></div>
-</div>
+ <section class="section" data-section="everyday">
+ <h2><span>▦</span> Everyday Tools</h2>
+ <div class="grid">
 
-<div class="tool">
-<h2>📝 Word Counter</h2>
-<textarea id="words" rows="5" placeholder="Type or paste your text here..." oninput="wordCount()"></textarea>
-<div class="result" id="wordResult">Words: 0 | Characters: 0</div>
-</div>
+ <article class="card" data-category="everyday" data-name="calculator basic math addition subtraction multiplication division">
+ <div class="symbol">🧮</div><h3>Calculator</h3><p>Perform quick calculations.</p>
+ <div class="toolbox">
+ <input id="ca" type="number" placeholder="First number">
+ <input id="cb" type="number" placeholder="Second number">
+ <button class="action" onclick="calculate('+')">+</button><button class="action" onclick="calculate('-')">−</button><button class="action" onclick="calculate('*')">×</button><button class="action" onclick="calculate('/')">÷</button>
+ <div class="result" id="calcResult"></div></div>
+ </article>
 
+ <article class="card" data-category="everyday" data-name="age birthday date of birth">
+ <div class="symbol">🎂</div><h3>Age Calculator</h3><p>Find your age in years, months and days.</p>
+ <div class="toolbox"><input type="date" id="dob"><button class="action" onclick="ageCalc()">Calculate Age</button><div class="result" id="ageResult"></div></div>
+ </article>
+
+ <article class="card" data-category="everyday" data-name="date difference days between dates">
+ <div class="symbol">📅</div><h3>Date Difference</h3><p>Find the number of days between dates.</p>
+ <div class="toolbox"><input type="date" id="date1"><input type="date" id="date2"><button class="action" onclick="dateDiff()">Calculate</button><div class="result" id="dateResult"></div></div>
+ </article>
+
+ <article class="card" data-category="everyday" data-name="stopwatch timer seconds minutes">
+ <div class="symbol">⏱️</div><h3>Stopwatch</h3><p>Measure elapsed time.</p>
+ <div class="toolbox"><div class="result" id="watch" style="font-size:26px">00:00:00</div><button class="action" onclick="startWatch()">Start</button><button class="action secondary" onclick="pauseWatch()">Pause</button><button class="action secondary" onclick="resetWatch()">Reset</button></div>
+ </article>
+
+ <article class="card" data-category="everyday" data-name="random number generator dice">
+ <div class="symbol">🎲</div><h3>Random Number</h3><p>Generate a random number in your range.</p>
+ <div class="toolbox"><input type="number" id="randMin" placeholder="Minimum" value="1"><input type="number" id="randMax" placeholder="Maximum" value="100"><button class="action" onclick="randomNum()">Generate</button><div class="result" id="randResult"></div></div>
+ </article>
+
+ </div></section>
+
+ <section class="section" data-section="text">
+ <h2><span>✎</span> Text Tools</h2>
+ <div class="grid">
+
+ <article class="card" data-category="text" data-name="word counter character count text">
+ <div class="symbol">📝</div><h3>Word Counter</h3><p>Count words and characters in text.</p>
+ <div class="toolbox"><textarea id="wordText" rows="4" placeholder="Type or paste text..." oninput="countWords()"></textarea><div class="result" id="wordResult">Words: 0 | Characters: 0</div></div>
+ </article>
+
+ <article class="card" data-category="text" data-name="case converter uppercase lowercase title sentence">
+ <div class="symbol">🔠</div><h3>Case Converter</h3><p>Change text letter case.</p>
+ <div class="toolbox"><textarea id="caseText" rows="3" placeholder="Enter text..."></textarea><button class="action" onclick="changeCase('upper')">UPPER</button><button class="action" onclick="changeCase('lower')">lower</button><button class="action" onclick="changeCase('title')">Title</button><button class="action" onclick="changeCase('sentence')">Sentence</button><button class="action secondary" onclick="copyText('caseText')">Copy</button></div>
+ </article>
+
+ <article class="card" data-category="text" data-name="text reverser reverse letters words">
+ <div class="symbol">🔄</div><h3>Text Reverser</h3><p>Reverse any text instantly.</p>
+ <div class="toolbox"><textarea id="reverseInput" rows="3" placeholder="Enter text..."></textarea><button class="action" onclick="reverseText()">Reverse Text</button><div class="result" id="reverseResult"></div><button class="action secondary" onclick="copyResult('reverseResult')">Copy</button></div>
+ </article>
+
+ </div></section>
+
+ <section class="section" data-section="math">
+ <h2><span>∑</span> Math & Finance</h2>
+ <div class="grid">
+
+ <article class="card" data-category="math" data-name="bmi body mass index weight height">
+ <div class="symbol">⚖️</div><h3>BMI Calculator</h3><p>Calculate body mass index.</p>
+ <div class="toolbox"><input type="number" id="weight" placeholder="Weight (kg)"><input type="number" id="height" placeholder="Height (cm)"><button class="action" onclick="bmiCalc()">Calculate BMI</button><div class="result" id="bmiResult"></div></div>
+ </article>
+
+ <article class="card" data-category="math" data-name="percentage calculator percent">
+ <div class="symbol">％</div><h3>Percentage Calculator</h3><p>Find a percentage of a number.</p>
+ <div class="toolbox"><input type="number" id="percent" placeholder="Percentage (%)"><input type="number" id="percentOf" placeholder="Number"><button class="action" onclick="percentageCalc()">Calculate</button><div class="result" id="percentResult"></div></div>
+ </article>
+
+ <article class="card" data-category="math" data-name="discount sale price savings">
+ <div class="symbol">🏷️</div><h3>Discount Calculator</h3><p>Calculate sale price and savings.</p>
+ <div class="toolbox"><input type="number" id="price" placeholder="Original price"><input type="number" id="discount" placeholder="Discount (%)"><button class="action" onclick="discountCalc()">Calculate</button><div class="result" id="discountResult"></div></div>
+ </article>
+
+ <article class="card" data-category="math" data-name="gst goods services tax india">
+ <div class="symbol">💰</div><h3>GST Calculator</h3><p>Calculate GST and total price.</p>
+ <div class="toolbox"><input type="number" id="gstAmount" placeholder="Amount (₹)"><select id="gstRate"><option value="5">5% GST</option><option value="12">12% GST</option><option value="18" selected>18% GST</option><option value="28">28% GST</option></select><button class="action" onclick="gstCalc()">Calculate GST</button><div class="result" id="gstResult"></div></div>
+ </article>
+
+ <article class="card" data-category="math" data-name="roman numeral converter number">
+ <div class="symbol">🔢</div><h3>Number to Roman</h3><p>Convert numbers into Roman numerals.</p>
+ <div class="toolbox"><input type="number" id="romanInput" placeholder="Enter 1 to 3999"><button class="action" onclick="romanCalc()">Convert</button><div class="result" id="romanResult"></div></div>
+ </article>
+
+ <article class="card" data-category="math" data-name="unit converter length weight temperature">
+ <div class="symbol">📏</div><h3>Unit Converter</h3><p>Convert length, weight and temperature.</p>
+ <div class="toolbox"><select id="unitType" onchange="updateUnits()"><option value="length">Length</option><option value="weight">Weight</option><option value="temperature">Temperature</option></select><input type="number" id="unitValue" placeholder="Enter value"><select id="unitFrom"></select><select id="unitTo"></select><button class="action" onclick="unitConvert()">Convert</button><div class="result" id="unitResult"></div></div>
+ </article>
+
+ </div></section>
+
+ <section class="section" data-section="generators">
+ <h2><span>✧</span> Generators</h2>
+ <div class="grid">
+
+ <article class="card" data-category="generators" data-name="password generator secure random password">
+ <div class="symbol">🔐</div><h3>Password Generator</h3><p>Create a random password.</p>
+ <div class="toolbox"><input type="number" id="passLength" min="4" max="64" value="12" placeholder="Length (4-64)"><button class="action" onclick="generatePassword()">Generate</button><button class="action secondary" onclick="copyResult('passwordResult')">Copy</button><div class="result" id="passwordResult"></div></div>
+ </article>
+
+ <article class="card" data-category="generators" data-name="qr code generator create qr">
+ <div class="symbol">▦</div><h3>QR Code Generator</h3><p>Create a QR code from text or a URL.</p>
+ <div class="toolbox"><input id="qrText" placeholder="Enter text or URL"><button class="action" onclick="generateQR()">Generate QR</button><div class="result" id="qrResult"></div></div>
+ </article>
+
+ <article class="card" data-category="generators" data-name="color picker hex color code">
+ <div class="symbol">🎨</div><h3>Color Picker</h3><p>Choose a color and copy its HEX code.</p>
+ <div class="toolbox"><input type="color" id="colorPick" value="#20d6b5" oninput="showColor()"><div class="result" id="colorResult">#20D6B5</div><button class="action" onclick="copyResult('colorResult')">Copy HEX</button></div>
+ </article>
+
+ </div></section>
+
+ <div class="empty" id="empty">No tools found. Try another search.</div>
 </main>
 
-<footer>© 2026 NEXTOOLS | Free Online Tools</footer>
+<footer>© 2026 NEXTOOLS. Free online tools for everyone.</footer>
 
 <script>
-function calc(op){
-let x=document.getElementById('a').value;
-let y=document.getElementById('b').value;
-let r=document.getElementById('calcResult');
-if(x===''||y===''){r.textContent='Enter both numbers';return;}
-x=Number(x);y=Number(y);
-if(op==='/'&&y===0){r.textContent='Cannot divide by zero';return;}
-let ans=op==='+'?x+y:op==='-'?x-y:op==='*'?x*y:x/y;
-r.textContent='Result: '+ans;
+const $=id=>document.getElementById(id);
+function show(id,msg){$(id).textContent=msg}
+
+function setCategory(category,button){
+ document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ $('search').value='';
+ document.querySelectorAll('.card').forEach(c=>{
+ c.style.display=category==='all'||c.dataset.category===category?'':'none';
+ });
+ updateSections();
+}
+function filterTools(){
+ const q=$('search').value.toLowerCase().trim();
+ document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.card').forEach(c=>{
+ c.style.display=(c.dataset.name+' '+c.innerText).toLowerCase().includes(q)?'':'none';
+ });
+ updateSections();
+}
+function updateSections(){
+ let count=0;
+ document.querySelectorAll('.section').forEach(s=>{
+ let visible=[...s.querySelectorAll('.card')].some(c=>c.style.display!=='none');
+ s.style.display=visible?'':'none';
+ if(visible)count++;
+ });
+ $('empty').style.display=count?'none':'block';
 }
 
+function calculate(op){
+ let x=$('ca').value,y=$('cb').value;
+ if(x===''||y===''){show('calcResult','Enter both numbers.');return}
+ x=Number(x);y=Number(y);
+ if(op==='/'&&y===0){show('calcResult','Cannot divide by zero.');return}
+ show('calcResult','Result: '+(op==='+'?x+y:op==='-'?x-y:op==='*'?x*y:x/y));
+}
 function ageCalc(){
-let dob=document.getElementById('dob').value;
-let out=document.getElementById('ageResult');
-if(!dob){out.textContent='Select your birth date';return;}
-let birth=new Date(dob+'T00:00:00');
-let today=new Date();
-if(birth>today){out.textContent='Birth date cannot be in the future';return;}
-let age=today.getFullYear()-birth.getFullYear();
-let month=today.getMonth()-birth.getMonth();
-if(month<0||(month===0&&today.getDate()<birth.getDate()))age--;
-out.textContent='Your age is '+age+' years';
+ if(!$('dob').value){show('ageResult','Select your birth date.');return}
+ let b=new Date($('dob').value+'T00:00:00'),t=new Date();
+ if(b>t){show('ageResult','Date cannot be in the future.');return}
+ let y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();
+ if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}
+ if(m<0){y--;m+=12}
+ show('ageResult',y+' years, '+m+' months, '+d+' days');
 }
-
+function dateDiff(){
+ if(!$('date1').value||!$('date2').value){show('dateResult','Select both dates.');return}
+ let a=new Date($('date1').value+'T00:00:00'),b=new Date($('date2').value+'T00:00:00');
+ show('dateResult',Math.round(Math.abs(b-a)/86400000)+' days difference');
+}
+let watchStart=0,watchElapsed=0,watchTimer=null;
+function renderWatch(){
+ let s=Math.floor(watchElapsed/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
+ $('watch').textContent=[h,m,sec].map(n=>String(n).padStart(2,'0')).join(':');
+}
+function startWatch(){
+ if(watchTimer)return;
+ watchStart=Date.now()-watchElapsed;
+ watchTimer=setInterval(()=>{watchElapsed=Date.now()-watchStart;renderWatch()},100);
+}
+function pauseWatch(){clearInterval(watchTimer);watchTimer=null}
+function resetWatch(){pauseWatch();watchElapsed=0;renderWatch()}
+function randomNum(){
+ let a=Number($('randMin').value),b=Number($('randMax').value);
+ if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a>b){show('randResult','Enter valid whole-number limits.');return}
+ let range=b-a+1;
+ if(range>4294967296){show('randResult','Range is too large.');return}
+ let v=new Uint32Array(1),limit=Math.floor(4294967296/range)*range;
+ do{crypto.getRandomValues(v)}while(v[0]>=limit);
+ show('randResult','Your number: '+(a+v[0]%range));
+}
+function countWords(){
+ let t=$('wordText').value;
+ show('wordResult','Words: '+(t.trim()?t.trim().split(/\s+/).length:0)+' | Characters: '+t.length);
+}
+function changeCase(type){
+ let el=$('caseText'),t=el.value;
+ if(type==='upper')t=t.toUpperCase();
+ if(type==='lower')t=t.toLowerCase();
+ if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+ if(type==='sentence')t=t.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g,c=>c.toUpperCase());
+ el.value=t;
+}
+function reverseText(){show('reverseResult',Array.from($('reverseInput').value).reverse().join(''))}
 function bmiCalc(){
-let w=Number(document.getElementById('weight').value);
-let h=Number(document.getElementById('height').value);
-let out=document.getElementById('bmiResult');
-if(w<=0||h<=0){out.textContent='Enter valid weight and height';return;}
-let bmi=w/((h/100)**2);
-let status=bmi<18.5?'Underweight':bmi<25?'Normal range':bmi<30?'Overweight':'Obesity range';
-out.textContent='BMI: '+bmi.toFixed(1)+' — '+status;
+ let w=Number($('weight').value),h=Number($('height').value);
+ if(w<=0||h<=0){show('bmiResult','Enter valid weight and height.');return}
+ let v=w/((h/100)**2),s=v<18.5?'Underweight':v<25?'Normal range':v<30?'Overweight':'Obesity range';
+ show('bmiResult','BMI: '+v.toFixed(1)+' — '+s);
 }
-
-function wordCount(){
-let text=document.getElementById('words').value;
-let words=text.trim()?text.trim().split(/\s+/).length:0;
-document.getElementById('wordResult').textContent=
-'Words: '+words+' | Characters: '+text.length;
+function percentageCalc(){
+ let p=$('percent').value,n=$('percentOf').value;
+ if(p===''||n===''){show('percentResult','Enter both values.');return}
+ show('percentResult',p+'% of '+n+' = '+(Number(p)*Number(n)/100));
 }
+function discountCalc(){
+ let p=Number($('price').value),d=Number($('discount').value);
+ if($('price').value===''||$('discount').value===''||p<0||d<0||d>100){show('discountResult','Enter a valid price and discount (0–100%).');return}
+ show('discountResult','You save: ₹'+(p*d/100).toFixed(2)+' | Final price: ₹'+(p*(1-d/100)).toFixed(2));
+}
+function gstCalc(){
+ let a=Number($('gstAmount').value),r=Number($('gstRate').value);
+ if($('gstAmount').value===''||a<0){show('gstResult','Enter a valid amount.');return}
+ let tax=a*r/100;
+ show('gstResult','GST: ₹'+tax.toFixed(2)+' | Total: ₹'+(a+tax).toFixed(2));
+}
+function romanCalc(){
+ let n=Number($('romanInput').value);
+ if(!Number.isInteger(n)||n<1||n>3999){show('romanResult','Enter a whole number from 1 to 3999.');return}
+ let vals=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']],out='';
+ for(let [v,s] of vals){while(n>=v){out+=s;n-=v}}
+ show('romanResult','Roman numeral: '+out);
+}
+const units={
+ length:{Meter:1,Kilometer:1000,Centimeter:.01,Millimeter:.001,Mile:1609.344,Foot:.3048,Inch:.0254},
+ weight:{Kilogram:1,Gram:.001,Milligram:.000001,Pound:.45359237,Ounce:.0283495},
+ temperature:{Celsius:'C',Fahrenheit:'F',Kelvin:'K'}
+};
+function updateUnits(){
+ let type=$('unitType').value,names=Object.keys(units[type]);
+ $('unitFrom').innerHTML=names.map(n=>`<option>${n}</option>`).join('');
+ $('unitTo').innerHTML=names.map(n=>`<option>${n}</option>`).join('');
+ if(names.length>1)$('unitTo').selectedIndex=1;
+}
+function unitConvert(){
+ let val=Number($('unitValue').value),type=$('unitType').value,from=$('unitFrom').value,to=$('unitTo').value;
+ if($('unitValue').value===''){show('unitResult','Enter a value.');return}
+ let result;
+ if(type==='temperature'){
+ let c=from==='Celsius'?val:from==='Fahrenheit'?(val-32)*5/9:val-273.15;
+ result=to==='Celsius'?c:to==='Fahrenheit'?c*9/5+32:c+273.15;
+ }else result=val*units[type][from]/units[type][to];
+ show('unitResult',result.toLocaleString(undefined,{maximumFractionDigits:8})+' '+to);
+}
+function generatePassword(){
+ let len=Number($('passLength').value),chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+ if(!Number.isInteger(len)||len<4||len>64){show('passwordResult','Choose a length from 4 to 64.');return}
+ let bytes=new Uint32Array(len);crypto.getRandomValues(bytes);
+ show('passwordResult',Array.from(bytes,b=>chars[b%chars.length]).join(''));
+}
+function generateQR(){
+ let t=$('qrText').value.trim(),out=$('qrResult');
+ out.replaceChildren();
+ if(!t){show('qrResult','Enter text or URL first.');return}
+ let img=document.createElement('img');img.alt='Generated QR code';img.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(t);
+ out.appendChild(img);
+}
+function showColor(){show('colorResult',$('colorPick').value.toUpperCase())}
+function copyText(id){copyValue($(id).value)}
+function copyResult(id){copyValue($(id).textContent)}
+function copyValue(t){
+ if(!t){return}
+ if(navigator.clipboard&&window.isSecureContext){
+ navigator.clipboard.writeText(t).then(()=>alert('Copied!')).catch(()=>alert('Copy failed. Select and copy the text.'));
+ }else{alert('Select and copy the text manually.')}
+}
+updateUnits();
+showColor();
 </script>
 </body>
 </html>
-
