@@ -1,33 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEXTOOLS</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0b1120;
-      color: white;
-      text-align: center;
-    }
-    header {
-      padding: 35px 15px;
-      background: #111c32;
-    }
-    h1 { color: #20d6b5; }
-    main { padding: 30px 15px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXTOOLS - Free Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1120;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:#111c32}
+h1{color:#20d6b5;font-size:36px}
+main{max-width:700px;margin:35px auto;padding:20px}
+.tool{background:#17243b;padding:25px;border-radius:15px}
+input{width:100%;padding:14px;margin:8px 0;border:0;border-radius:8px;font-size:18px}
+button{padding:13px 18px;margin:5px;border:0;border-radius:8px;background:#20d6b5;color:#07111d;font-weight:bold;cursor:pointer}
+#result{font-size:23px;color:#20d6b5;margin-top:20px}
+</style>
 </head>
 <body>
-  <header>
-    <h1>NEXTOOLS</h1>
-    <p>Free Online Tools for Everyone</p>
-  </header>
-  <main>
-    <h2>Welcome to NEXTOOLS</h2>
-    <p>Your collection of useful online tools.</p>
-  </main>
+<header>
+<h1>NEXTOOLS</h1>
+<p>Free Online Tools for Everyone</p>
+</header>
+<main>
+<div class="tool">
+<h2>🧮 Online Calculator</h2>
+<input id="a" type="number" placeholder="Enter first number">
+<input id="b" type="number" placeholder="Enter second number">
+<button onclick="calculate('+')">+</button>
+<button onclick="calculate('-')">−</button>
+<button onclick="calculate('*')">×</button>
+<button onclick="calculate('/')">÷</button>
+<div id="result">Result will appear here</div>
+</div>
+</main>
+<script>
+function calculate(op){
+let a=Number(document.getElementById('a').value);
+let b=Number(document.getElementById('b').value);
+let result;
+if(document.getElementById('a').value===''||document.getElementById('b').value===''){
+result='Enter both numbers first';
+}else if(op==='/'&&b===0){
+result='Cannot divide by zero';
+}else{
+result=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
+}
+document.getElementById('result').textContent='Result: '+result;
+}
+</script>
 </body>
 </html>
